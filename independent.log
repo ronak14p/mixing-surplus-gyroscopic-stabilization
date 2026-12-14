@@ -1,0 +1,31 @@
+PASS [numerical] T4 periodic return found p=[0.3333333333333333, 0.3333333333333333, 0.3333333333333333]
+PASS [numerical] T4 GL4 orbit p=[0.333, 0.333, 0.333] h=0.0198 T=33.0802 c=0.01945 err=1.47e-15
+PASS [numerical] T4 direct first-return Melnikov p=[0.333, 0.333, 0.333] cen=-0.85802974 pred=-0.85802972 rel_cen=2.97e-08
+PASS [numerical] T4 periodic return found p=[0.08, 0.19, 0.73]
+PASS [numerical] T4 GL4 orbit p=[0.08, 0.19, 0.73] h=0.0130 T=60.8213 c=0.01275 err=2.26e-14
+PASS [numerical] T4 direct first-return Melnikov p=[0.08, 0.19, 0.73] cen=-1.17529747 pred=-1.17529581 rel_cen=1.41e-06
+PASS [numerical] T4 periodic return found p=[0.15, 0.35, 0.5]
+PASS [numerical] T4 GL4 orbit p=[0.15, 0.35, 0.5] h=0.0491 T=40.4662 c=0.04687 err=6.54e-13
+PASS [numerical] T4 direct first-return Melnikov p=[0.15, 0.35, 0.5] cen=-3.39535133 pred=-3.39535067 rel_cen=1.95e-07
+PASS [adverse] NC1 symmetric off-diag violates balance
+PASS [adverse] NC2 single-state balance fails globally
+PASS [adverse] NC3 wrong-target skew transfer shifts equilibrium
+PASS [adverse] NC4 negative surplus unstabilizable
+PASS [adverse] NC5 zero surplus never Hurwitz
+PASS [adverse] NC6 critical surface saddle
+PASS [adverse] NC7 nonzero alpha S_alpha=0 singular
+PASS [adverse] NC8 zero row has detJ>0
+PASS [adverse] NC9 two zero rows force detJ=0
+PASS [adverse] NC10 n=2 non-ESS unstabilizable
+PASS [adverse] NC11 subthreshold tau=5.9 saddle
+PASS [adverse] NC12 threshold tau=-6 singular
+PASS [adverse] NC13 Hurwitz tau=6.5 misses optimal rate
+PASS [adverse] NC14 tau=9 boundary rest point coexists with global interior attraction
+PASS [adverse] NC15 negative surplus region inside globally stabilized simplex
+PASS [adverse] NC16 Z(x) != 1/Z(x) distinguishes direct vs reciprocal multiplier
+PASS [adverse] NC17 resonant frequencies obstruct commutator
+PASS [adverse] NC18 nonzero block traces obstruct commutator
+PASS [adverse] NC19 disconnected component violates feasibility
+PASS [adverse] NC20 discrete Euler h=1/2 destabilizes continuous focus
+PASS [adverse] NC21 C4 unicyclic transfer cannot stabilize tau=777
+INDEPENDENT VERIFIER PASS: {'exact': 345, 'adverse': 21, 'numerical': 9} total=375

@@ -1,0 +1,661 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,tikz}
+
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sk}{\mathfrak{so}}
+\newcommand{\mix}{\Delta W_{\rm mix}}
+\newcommand{\ip}{\mathcal X}
+\newcommand{\T}{^{\mathsf T}}
+\definecolor{ink}{RGB}{16,65,88}
+\definecolor{sea}{RGB}{0,122,117}
+\raggedbottom
+\setlength{\emergencystretch}{1.5em}
+\title{\color{ink}\bfseries Mixing Surplus and Gyroscopic Stabilization:\\
+Exact Thresholds for Budget-Balanced Evolutionary Control}
+\author{Ronak Patel\\[2pt]\small Avon Labs}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Can a planner stabilize a prescribed population mix while leaving mean
+payoff unchanged at every state? For continuous replicator dynamics and
+linear transfers the answer for exponential stability depends on one
+observable scalar, the gain from mixing relative to the lottery over
+monomorphic populations. We identify the entire attainable tangent
+family and attain the optimal spectral abscissa in finite gain. For
+three strategies the same strict surplus test characterizes global
+asymptotic stabilizability in the open simplex. We give constructive
+certificates for both directions of circulation and resolve the
+zero-surplus case by a local first integral. We also compute the
+time covariance on every pure cyclic orbit and exhibit a four-cycle
+where feasible transfers leave an expanding mode untouched.
+\end{abstract}
+
+\section{A welfare constraint on evolutionary dynamics}
+A population can have the same mean return under two policies and
+react very differently to rare changes in composition. A bilateral
+transfer changes relative returns even if each receipt is financed by
+an equal payment. We ask how far that freedom extends when the planner
+must balance the budget for \emph{every} possible mix. In a biological
+interpretation the transfers redistribute interaction payoffs interpreted
+as relative fitness. The mathematical restriction does not presume a
+specific biological mechanism.
+
+Write $\Delta=\{x\ge0:\one\T x=1\}$, $\ip=\{x\in\Delta:x>0\}$,
+$T=\one^\perp$, $d=n-1$, $n\ge2$, and fix $p=x^*\in\ip$.
+For real $n\times n$ payoffs $A$ and transfers $B$, put $M=A+B$,
+$D_x=\diag(x)$ and
+\[
+ W_M(x)=x\T Mx,\qquad F_M(x)=D_x(Mx-W_M(x)\one).
+\]
+We study $\dot x=F_M(x)$. The sum constraint and all faces are
+invariant, and bounded logarithmic growth on the compact simplex
+preserves positivity in finite time. Equilibrium at $p$ means
+$Mp\in\R\one$, precisely the full-support Nash condition. All stability
+statements are relative to the simplex. Global attraction refers to
+$\ip$ since vertices always remain fixed.
+
+The welfare benchmark draws a single type with law $x$ and matches it
+to itself. Independent matching instead gives the surplus
+\begin{equation}\label{mix}
+ g(x)=\mix(A,x)=W_A(x)-\sum_i x_i A_{ii}
+ =\sum_{i<j}x_ix_j(A_{ij}+A_{ji}-A_{ii}-A_{jj}).
+\end{equation}
+The expansion uses $\sum_i x_i=1$. Set $g=g(p)$. This comparison
+requires cardinal payoffs and makes no claim that $p$ maximizes welfare.
+Adding $\one b\T$ to a game leaves both its field and surplus unchanged.
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Surplus & Unrestricted placements, any $n$ & Three strategies\\
+\midrule
+$g<0$ & Every placement unstable & No attraction with stability\\
+$g=0$ & No Hurwitz placement & Saddle, continuum or center\\
+$g>0$ & Best spectral abscissa $-g/d$ & Global stabilization possible\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Prior art and contribution}
+Maynard Smith and Price \cite{ms} introduced the evolutionary stability
+criterion. Taylor and Jonker \cite{tj} connected strategy stability to
+population dynamics. Shahshahani \cite{sha} and Akin \cite{akin,akin80}
+provide geometric and equilibrium background. We distinguish the metric
+$\sum_i dx_i^2/x_i$ from the log-ratio volume below. The latter is not
+the Riemannian volume of that metric. The connection between skew games,
+recurrence and conservation is classical \cite{al}. Sandholm
+\cite{sand} treats the broader population-game framework. The
+potential and harmonic decomposition of Candogan et al.\ \cite{cand}
+acts on finite strategic games. Our skew space comes directly from a
+single population's statewise accounting identity.
+
+Zeeman \cite{zee}, Hofbauer \cite{hof}, Bomze \cite{bom,bom95} and
+Hofbauer and Sigmund \cite{hs} place the planar analysis in a well
+developed classification of replicator and Lotka--Volterra flows.
+In particular the reduction to zero diagonal, the use of positive
+column scaling and the stability theory of cyclic games are classical.
+Our question fixes the target and varies only the budget-balanced
+policy. We compute the resulting determinant, certificate thresholds
+and critical integral explicitly. The orbit mean is also classical
+\cite{avg}. We use the equations for the second moments to obtain the
+full covariance and drift coefficient.
+
+Schur and Horn \cite{sch,horn} underlie prescribed diagonals.
+Crauel, Damm and Ilchmann \cite{rot} already establish stabilization
+by rotation for negative-trace linear systems. Leli\`evre, Nier and
+Pavliotis \cite{lnp} optimize convergence by skew perturbation in a
+diffusion setting. A shift by a scalar can make a symmetric matrix
+definite, so definiteness alone gives no novelty for the spectral
+optimization. Mechanical gyroscopic stabilization involves a second
+order equation and may require two traces \cite{hao}. Here we identify
+the first-order trace with welfare, lift every skew perturbation to
+admissible transfers, and give both a finite optimizer and a quantitative
+certificate along a fixed ray. The graph results specify where this
+reduction loses degrees of freedom. We claim no priority for the
+underlying linear criterion, planar classification or circulation theorem.
+
+\section{Invariants and the attainable linear family}
+\begin{theorem}[Invariance laws]\label{inv}
+Strong balance $x\T Bx=0$ throughout $\Delta$ is equivalent to
+$B\in\sk(n)$, the real skew matrices. It preserves welfare and every
+quadratic invasion form $(y-p)\T M(y-p)$. Among games placing $p$ it
+preserves the ESS test. In coordinates $x_1,\ldots,x_d$, with
+$x_n=1-\sum_{i\le d}x_i$, let $\Omega=(\prod_i x_i)^{-1}
+dx_1\cdots dx_d$. Then on $\ip$
+\[
+ \operatorname{div}_{\Omega} F_M=-g(x),\qquad
+ \tr J_M(p)=-g\quad\text{if }F_M(p)=0,
+\]
+where $J_M$ denotes the derivative restricted to $T$.
+\end{theorem}
+\begin{proof}
+Vertices force $B_{ii}=0$ and edge midpoints force $B_{ij}+B_{ji}=0$.
+Conversely $z\T Bz=0$ for every real $z$ by transposition. At an
+interior equilibrium all mutants tie against $p$, so the second ESS
+test $p\T My>y\T My$ for $y\ne p$ reduces to strict negativity of
+$(y-p)\T M(y-p)$, equivalently negative definiteness on $T$ by
+scaling. A transfer can move an equilibrium, so unconditional
+preservation of ESS status at a fixed point would be false.
+
+Write $f=Mx$, $w=x\T f$, $\rho=\prod_i x_i^{-1}$ and
+$\partial_i$ for differentiation along $e_i-e_n$. Then
+$\partial_i\log\rho=-1/x_i+1/x_n$ and
+$\partial_i w=f_i-f_n+(M\T x)_i-(M\T x)_n$. Hence
+\begin{align*}
+ \rho^{-1}\sum_{i\le d}\partial_i(\rho F_i)
+ &=\sum_{i\le d}x_i(M_{ii}-M_{in}-\partial_i w)
+       +\sum_{i\le d}F_i/x_n\\
+ &=\sum_i x_iM_{ii}-(M\T x)_n
+   -(2w-f_n-(M\T x)_n)-(f_n-w)\\
+ &=\sum_i x_i M_{ii}-w .
+\end{align*}
+Here $\sum_i F_i=0$. At rest the density correction vanishes,
+giving the trace in the affine chart.
+\end{proof}
+
+Set $D=D_p$, $q=\sqrt p$ componentwise. Take an orthonormal frame
+$U$ of $q^\perp$ and $L=D^{1/2}U$. Then $L$ maps $\R^d$ isometrically
+onto $T$ for the metric $D^{-1}$. At rest, differentiation gives
+\begin{equation}\label{lin}
+ J_M z=(D-pp\T)Mz\quad(z\in T),\qquad
+ L\T D^{-1}J_M L=L\T M L .
+\end{equation}
+Indeed $z\T Mp=0$, and $LL\T=D-pp\T$. Put
+$S=L\T(A+A\T)L/2$. For a matrix $N$ let $\alpha(N)$ be the largest
+real part of an eigenvalue.
+
+\begin{theorem}[Phase boundary and spectral optimum]\label{speed}
+With $v=W_A(p)\one-Ap$, the unique minimum Frobenius norm placement is
+\[
+ B_0=(vp\T-pv\T)/(p\T p).
+\]
+Over all balanced placements the minimum of $\alpha(J_M(p))$ equals
+$\mu=-g/d$. Exponential stabilization is possible exactly when $g>0$.
+For $n=2$ this requires and suffices for the placed ESS test. For
+every $n\ge3$ an open cone of saddle games relative to the placement
+constraint passes the surplus test and fails ESS. If $g<0$ all
+placements are unstable. If $g=0$ none is Hurwitz. If $g(x)\le0$
+near $p$ no placement makes it asymptotically stable.
+\end{theorem}
+\begin{proof}
+Multiplication by $p\T$ fixes the common fitness at $W_A(p)$, hence
+$Bp=v$, $p\T v=0$. The displayed $B_0$ solves this equation and
+$\langle B_0,K\rangle_F=2v\T Kp/(p\T p)=0$ whenever $K$ is skew
+and $Kp=0$. Pythagoras proves uniqueness. The free term
+\[
+ K=D^{-1/2}U ZU\T D^{-1/2},\qquad Z\in\sk(d)
+\]
+annihilates $p$ and satisfies $L\T KL=Z$. Conversely
+$D^{1/2}KD^{1/2}$ annihilates $q$, proving this parametrization
+exhaustive. Thus we can cancel the initial skew part and realize
+every $S+Z$. Its average eigenvalue is $\mu$ by Theorem~\ref{inv}.
+
+\emph{Equalizing the diagonal.}
+On the remaining coordinate block with average $\mu$, freeze an entry
+already equal to $\mu$, or select diagonal entries $a<\mu<b$ with
+off-diagonal entry $r$. Rotate the first selected vector to
+$(e_i+t e_j)/\sqrt{1+t^2}$ and the second to
+$(-t e_i+e_j)/\sqrt{1+t^2}$, where
+\[
+ t=\frac{-r+\sqrt{r^2+(b-\mu)(\mu-a)}}{b-\mu}.
+\]
+The first Rayleigh quotient is $\mu$ by the quadratic equation.
+Freezing that coordinate preserves the remaining average and earlier
+diagonal entries. After at most $d-1$ rotations write the transformed
+$S=\mu I+R$, $\diag R=0$. Set $Z_{ij}=R_{ij}$ for $i<j$ and extend
+by skew symmetry. Then $S+Z$ is upper triangular with diagonal $\mu$.
+This realizes the trace bound, possibly with Jordan blocks. The bound
+concerns exponents and need not bound transients.
+
+\emph{A fixed rotation with quantitative gain.}
+Take $E=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$,
+$m=\lfloor d/2\rfloor$ and $K_0$ block diagonal with blocks
+$\omega_i E$, $0<\omega_1<\cdots<\omega_m$, and a final zero scalar
+if needed. We solve $QK_0-K_0Q=-2R$ with $Q=Q\T$.
+For a diagonal block $R_{ii}=\left(\begin{smallmatrix}a&b\\b&-a
+\end{smallmatrix}\right)$ put
+\[
+ Q_{ii}=\omega_i^{-1}\begin{pmatrix}-b&a\\a&b\end{pmatrix}.
+\]
+Indeed for a symmetric block with entries $u,v,v,w$ the commutator
+is $\omega_i\left(\begin{smallmatrix}-2v&u-w\\u-w&2v\end{smallmatrix}
+\right)$. The singleton has $R_{00}=Q_{00}=0$ and its row
+$Q_{0j}=2R_{0j}E/\omega_j$ satisfies
+$Q_{0j}\omega_j E=-2R_{0j}$. For $i<j$, $C=R_{ij}$, set
+\[
+ Q_{ij}=\frac{2(\omega_j CE+\omega_i EC)}{\omega_j^2-\omega_i^2},
+ \qquad Q_{ji}=Q_{ij}\T .
+\]
+Right multiplication by $\omega_j E$ minus left multiplication by
+$\omega_i E$ cancels the mixed terms and yields $-2C$ since
+$E^2=-I$. Symmetry supplies the reverse equations.
+
+Let $N=S+\tau K_0$, $P=I+Q/\tau$, and use the spectral norm. Then
+\[
+ PN+N\T P-2\mu P=(QR+RQ)/\tau.
+\]
+For any $\varepsilon>0$ take
+\[
+ |\tau|\ge\tau_0(\varepsilon)=1+\|Q\|+
+ \|QR+RQ\|/(2\varepsilon).
+\]
+Now $P\succeq(1-\|Q\|/|\tau|)I\succ0$ and the right side is
+strictly below $2\varepsilon P$ in quadratic form. Testing complex
+eigenvectors gives $\alpha(N)<\mu+\varepsilon$. For $\mu<0$ take
+$\varepsilon=-\mu/2$. The singleton-only case has $Q=R=0$.
+
+Hurwitz linearization gives local exponential stability. Conversely
+differentiating an exponential flow estimate at rest gives the same
+estimate for the linear semigroup. Positive trace forces an expanding
+eigenvalue and zero trace excludes Hurwitz stability. For $d=1$
+the sole entry is negative exactly under ESS. For $d\ge2$ take
+$S=\diag(1,-2,\ldots,-2)$, realized by
+$A=D^{-1/2}USU\T D^{-1/2}$ with $Ap=0$. Hyperbolicity with both
+signs of real parts, a positive quadratic direction and negative
+trace persist under small placement-preserving perturbations and
+positive scaling.
+
+Finally, under the neighborhood assumption the flow has nondecreasing
+$\Omega$-volume while it remains there, by Liouville's formula.
+Asymptotic stability would trap a small closed ball there and carry
+it eventually inside a ball of strictly smaller volume. Indeed
+stability gives a smaller trapping tolerance for the latter ball,
+and continuity and compactness give a finite cover by sets entering
+that tolerance at fixed times. This contradicts volume monotonicity.
+It excludes asymptotic stability even when Lyapunov stability holds.
+\end{proof}
+
+\section{Three strategies}
+Write $r=p_1p_2p_3$ and define
+\[
+ K(p)=\begin{pmatrix}0&p_3&-p_2\\-p_3&0&p_1\\p_2&-p_1&0\end{pmatrix},
+ \quad B(\tau)=B_0+\tau K(p),\quad
+ M'=A+B(\tau)-\one\diag(A)\T .
+\]
+Here $\diag(A)$ denotes the column of diagonal entries.
+Use the orientation $\det[U,q]=1$. Since
+$D^{1/2}K(p)D^{1/2}=\sqrt r K(q)$ and
+$u\T K(q)v=\det[u,v,q]$, the tangent skew part at gain $\tau$
+is $(k_0+\tau\sqrt r)E$, where $k_0 E$ is the initial skew part
+of $L\T(A+B_0)L$.
+
+\begin{theorem}[Planar classification]\label{plane}
+The family above exhausts balanced placements. Writing $J=J_{A+B(\tau)}(p)$,
+\begin{equation}\label{fact}
+ \det M'=\frac{g}{r}\det J
+ =g\left[\frac{\det S}{r}+
+ \left(\frac{k_0}{\sqrt r}+\tau\right)^2\right].
+\end{equation}
+For $g>0$ the exact Hurwitz condition is
+$(k_0+\tau\sqrt r)^2>-\det S$. The optimum $-g/2$ is attained
+exactly for $\det J\ge g^2/4$. Finite sufficient thresholds
+$\tau_{\rm glob}^\pm$ below give global asymptotic stability on
+$\ip$ whenever $\tau>\tau_{\rm glob}^+$ or
+$\tau<-\tau_{\rm glob}^-$. At $g=0$ the sign of $\det J$
+distinguishes a saddle, a continuum of equilibria and a center
+for negative, zero and positive signs respectively.
+Consequently $g>0$, local exponential stabilizability, local
+asymptotic stabilizability and global asymptotic stabilizability
+on $\ip$ are equivalent.
+\end{theorem}
+\begin{proof}
+The free space has dimension one by the lift in Theorem~\ref{speed},
+and $K(p)p=0$. In the frame $[U,q]$, $D^{1/2}M'D^{1/2}$ has last
+column $(0,0,g)\T$ since $M'p=g\one$. The leading block represents
+$J$ by \eqref{lin}. Its determinant is $\det S+(k_0+\tau\sqrt r)^2$
+by expansion, giving \eqref{fact} without division by $g$.
+The polynomial $\lambda^2+g\lambda+\det J$ gives both local claims,
+including the double root at equality in the speed test. Whenever
+$\det J=0$, a nonzero $z\in T$ obeys $M'z\in\R\one$ by
+\eqref{lin}, so the nearby segment $p+t z$ consists of rest points.
+
+\emph{Two explicit global thresholds.}
+Use the notation
+\[
+ M'=\begin{pmatrix}0&a&f\\b&0&c\\e&d'&0\end{pmatrix},\quad
+ C=\begin{pmatrix}b&a&0\\0&d'&c\\e&0&f\end{pmatrix},\quad
+ N=\begin{pmatrix}d'f-af+ac\\bf+ce-bc\\ae+bd'-d'e\end{pmatrix}.
+\]
+Then $CN=(ace+bd'f)\one=(\det M')\one$ by multiplication.
+For sign $\sigma\in\{+1,-1\}$ define $b_\sigma(P)$ as the largest
+nonnegative real root of $P(\sigma t)$ in $t$, or zero if none.
+For $g>0$ put
+\begin{equation}\label{global}
+ \tau_{\rm glob}^\sigma=\max_{P\in\{a,b,c,d',e,f,\det M',N_1,N_2,N_3\}}
+ b_\sigma(P).
+\end{equation}
+These are explicit algebraic expressions using linear roots $-C_0/C_1$
+and quadratic roots $(-C_1\pm\sqrt{C_1^2-4C_2C_0})/(2C_2)$ for
+coefficients in ascending order, discarding nonreal and negative
+values. The six slopes in the order shown are
+$(p_3,-p_3,p_1,-p_1,p_2,-p_2)$. Each $N_i$ has leading coefficient
+$p_1p_2+p_2p_3+p_3p_1>0$ and $\det M'$ has leading coefficient $g$.
+Thus beyond either threshold the cyclic signs follow $\sigma$,
+and $\boldsymbol c=N/\det M'$ is strictly positive and rational
+in the entries. This bound enforces cyclic signs for interpretation.
+Positivity of the cofactor ratios alone suffices, so the bound
+need not be minimal.
+
+Put $D_c=\diag(\boldsymbol c)$ and $\widetilde M=M'D_c$.
+The three rows of $C\boldsymbol c=\one$ give
+$\widetilde M+\widetilde M\T=\one\one\T-I$.
+Define
+\[
+ Z(x)=\sum_i x_i/c_i,\qquad y_i=\frac{x_i/c_i}{Z(x)},\qquad
+ x=Z(x)D_c y,\qquad Z(x)=1/(\boldsymbol c\T y).
+\]
+This is a diffeomorphism of $\ip$. With $y^*=y(p)$,
+$\widetilde M y^*=g\one/Z(p)$. Differentiating the logarithm
+of $y_i$ subtracts the $y$-weighted average of the logarithmic
+growth rates of $x$, yielding $\dot y=Z(x)F_{\widetilde M}(y)$.
+Thus for $V=-\sum_i y_i^*\log y_i$,
+\begin{equation}\label{time}
+ \dot V=Z(x)(y-y^*)\T\widetilde M(y-y^*)
+       =-\tfrac12 Z(x)\|y-y^*\|^2 .
+\end{equation}
+The multiplier in original time is $Z(x)$, whereas $1/Z(x)$
+converts the transformed time increment back to original time.
+Subtracting $V(p)$ gives relative entropy, strictly positive away
+from $p$ by strict concavity of the logarithm. Sublevels are compact
+in $\ip$ because every weight is positive and the map extends to
+a face-preserving homeomorphism. Strict descent on each such sublevel
+gives stability and convergence by the invariance principle.
+
+\emph{The critical surface.}
+If $g=0$, each zero-diagonal row of $M'$ annihilates $p$, so
+$M'=D_\alpha K(p)$ for some real $\alpha$. In the frame above the
+tangent matrix is $\sqrt r (U\T D_\alpha U) E$. Expansion by
+two-row minors of $U$ (their squares are the complementary $p_i$)
+gives
+\[
+ \det J=r\sum_i p_i\prod_{j\ne i}\alpha_j.
+\]
+A negative determinant gives a saddle, and the singular case was
+settled above. There is a subtlety for positive determinant.
+If one $\alpha_i=0$ and the other two have the same nonzero sign,
+the determinant is \emph{positive}. For example $p=\one/3$ and
+$\alpha=(1,1,0)\T$ give $\det J=1/81$. Hence a proof using reciprocals
+alone would miss centers.
+
+First suppose all entries are nonzero. Write $b_i=1/\alpha_i$,
+$s=S_\alpha=b\T p$, $\ell=b\T x$. Then
+$\det J=r\alpha_1\alpha_2\alpha_3 s>0$, so $s\ne0$. Locally
+\[
+ H_\alpha=\sum_i p_i b_i\log x_i-s\log|\ell|
+\]
+is real analytic. With $w=x\T M'x$ we have
+$\dot\ell=x\T K(p)x-w\ell=-w\ell$, and the first term has
+derivative $p\T K(p)x-sw=-sw$. The gradient vanishes at $p$.
+The ambient Hessian is $G=-\diag(b_i/p_i)+bb\T/s$ and $Gp=0$.
+For the affine chart put $F=[e_1-e_3,e_2-e_3]$. Then
+\[
+ \det(F\T GF)=\one\T\operatorname{adj}(G)\one
+ =\frac{b_1b_2b_3}{rs}=\frac1{\det J}.
+\]
+Indeed the first equality follows by minors since the column cross
+product is $\one$. For $D_0=-\diag(b_i/p_i)$ the determinant lemma
+gives $\det(D_0+tbb\T)=\det D_0(1-ts)$. Multiplying the rank-one
+inverse by this determinant and taking $t\to1/s$ gives
+$\operatorname{adj}(G)=-\det(D_0)pp\T/s$.
+The chart matters since an orthonormal Euclidean restriction divides
+this determinant by $\det(F\T F)=3$.
+
+If $\alpha_i=0$, relabel so $i=3$. Write $b_j=1/\alpha_j$ for
+$j=1,2$. An analytic replacement is
+\[
+ H_0=\sum_{j=1}^2 b_j\left[p_j\log(x_j/x_3)-p_3 x_j/x_3\right].
+\]
+Indeed $\frac{d}{dt}\log(x_j/x_3)=\alpha_j(K(p)x)_j$, so its
+derivative after summation is
+$(p-p_3 x/x_3)\T K(p)x=0$. In ratio coordinates $z_j=x_j/x_3$
+the gradient vanishes at the target and the Hessian is diagonal
+with entries $-b_jp_3^2/p_j$. The chart-to-ratio Jacobian has
+determinant $p_3^{-3}$, giving again $1/\det J$ for the affine
+Hessian determinant. Two zero entries force singularity.
+
+In both positive cases the Hessian is definite. The Morse lemma
+gives small regular level circles surrounding the isolated rest point.
+On each the nonvanishing field has a positive minimum speed and
+is periodic. The resulting center excludes attraction. Together
+with the negative-surplus trace obstruction this proves the equivalence.
+\end{proof}
+
+\section{Orbit averages and a return map}
+For $n=3$ consider the pure transfer field $dx/ds=D_x K(p)x$.
+Here $s$ is elapsed flow time. Put
+$h(x)=\sum_i p_i\log(p_i/x_i)$.
+\begin{theorem}[Orbital covariance and first return]\label{orbit}
+Every level $\Gamma_h$ with $h>0$ is a single periodic orbit of
+finite period $T(h)$. With brackets denoting the time average,
+\[
+ \langle x\rangle=p,\qquad
+ \langle(x-p)(x-p)\T\rangle=c(h)(D-pp\T),\quad 0<c(h)<1.
+\]
+In particular for every $A$,
+\[
+ \oint_{\Gamma_h}(x-p)\T A(x-p)\,ds=-T(h)c(h)g .
+\]
+For the perturbed payoff $K(p)+\eta A$ the displacement in $h$
+on a transverse first return is $-\eta T(h)c(h)g+O(\eta^2)$
+at each fixed positive level.
+\end{theorem}
+\begin{proof}
+Skew symmetry and $K(p)p=0$ imply $dh/ds=0$. The function is
+strictly convex with unique minimum zero at $p$ and diverges at
+the boundary. Each unit tangent ray from $p$ crosses the level
+exactly once with positive radial derivative. The implicit function
+theorem therefore gives a smooth compact circle. The field has no
+zero there since $\ker K(p)=\R p$, so the period is the integral
+of inverse speed against arc length and is finite.
+
+Averaging logarithmic derivatives gives $K(p)\langle x\rangle=0$,
+hence the asserted mean. Write $m_{ij}=\langle x_ix_j\rangle$.
+Averaging the ordinary derivatives gives
+$p_3m_{12}=p_2m_{13}=p_1m_{23}$. Thus
+$m_{ij}=\rho p_i p_j$ off diagonal for a common $\rho>0$.
+Row sums equal $p_i$, forcing the claimed covariance with
+$c=1-\rho$. Its trace is positive on a nonconstant orbit, so $c>0$.
+This is isotropy in the metric of \eqref{lin} since $D-pp\T=LL\T$.
+Contracting with $A$ gives the integral by \eqref{mix}.
+
+For the perturbation, $dh/ds=\eta(x-p)\T Ax$. Its linear term in
+$x-p$ integrates to zero on the unperturbed orbit. A small transverse
+section parametrized by $h$ has a smooth return time near $T(h)$
+by smooth dependence and transversality. On this finite interval
+the trajectory and return time differ by $O(\eta)$ from their
+unperturbed values. Integration gives the stated first variation,
+with no uniformity asserted near the boundary.
+\end{proof}
+
+\section{Restricted trading networks}
+Let $G$ be a finite simple undirected graph, $c(G)$ its component
+count including isolates, and $\sk(G)$ the skew matrices supported
+on its edges. Choose one orientation per edge. A flow is extended
+antisymmetrically, with divergence given by row sums.
+\begin{theorem}[Feasibility and obstructions]\label{network}
+A balanced placement supported on $G$ exists precisely when
+$\sum_{i\in C}p_i v_i=0$ in each component $C$. The free space is
+isomorphic to $Z_1(G;\R)$, the real circulation space, of dimension
+$|E(G)|-n+c(G)$. A forest thus admits at most one placement.
+Positive surplus can fail to suffice on either a tree or a four-cycle,
+even when placement is feasible. In the examples below a single
+additional edge suffices.
+\end{theorem}
+\begin{proof}
+Define $f_{ij}=p_i p_j B_{ij}$. This invertible edge scaling
+turns $Bp=v$ into $\sum_j f_{ij}=p_i v_i$. Component sums vanish
+by cancellation. Conversely set nonforest flows to zero in a
+spanning forest construction. At each leaf send its required
+divergence to its parent, add that demand to the parent's residual
+demand and delete the leaf. The final root demand is zero.
+For zero demands each edge outside the forest closes one fundamental
+cycle. The unit cycles are independent by their distinct nonforest
+edges and span by subtracting these edge values and using uniqueness
+on the forest. Counting proves the dimension.
+
+\emph{Three vertices.} Take $p=\one/3$, $u=(1,-1,0)\T$,
+$v_0=(1,1,-2)\T$ and
+\[
+ A=uu\T-v_0v_0\T=\begin{pmatrix}0&-2&2\\-2&0&2\\2&2&-4\end{pmatrix}.
+\]
+Here $Ap=0$, $B_0=0$, $J_A$ has eigenvalues $2/3,-2$ on $T$,
+and $g=4/3$. Only zero is feasible on the path. Closing it gives
+$B=\tau K(p)$, $\det J=(\tau^2-36)/27$, with Hurwitz condition
+$|\tau|>6$ and optimal exponent for $|\tau|\ge4\sqrt3$.
+For $z=\tau/3$ the six entries from Theorem~\ref{plane} are
+\[
+ (z-2,-2-z,6+z,2-z,2+z,6-z).
+\]
+Thus $N=3((z-2)^2,(z+2)^2,z^2-4)\T$,
+$\det M'=12(z^2-4)$ and \eqref{global} gives $18$ in both directions.
+In fact the ratios certify every $|\tau|>6$. At $\tau=9$ there is
+a boundary rest point on edge $13$ since $e=5,f=3$, yet every
+interior trajectory converges. A boundary equilibrium alone cannot
+disprove interior global stability. Also $g(1/2,1/2,0)=-1$, so
+negative surplus occurs even on a nearby open interior set.
+
+\begin{center}
+\begin{tabular}{@{}rrrrl@{}}
+\toprule
+$\tau$ & $\det J$ & $\det M'$ & $20\boldsymbol c\T$ & Outcome\\
+\midrule
+$0$ & $-4/3$ & $-48$ & --- & Saddle\\
+$6$ & $0$ & $0$ & --- & Rest segment\\
+$9$ & $5/3$ & $60$ & $(1,25,5)$ & Interior global stability\\
+$24$ & $20$ & $720$ & $(3,25/3,5)$ & Interior global stability\\
+$-24$ & $20$ & $720$ & $(25/3,3,5)$ & Interior global stability\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\emph{Four vertices.} Take $p=\one/4$, $u=(1,-1,1,-1)\T$,
+$\Pi=I-\one\one\T/4$ and $A=4(-2\Pi+3uu\T/4)$. Thus $Ap=0$
+and $S$ in Euclidean tangent coordinates is the restriction of
+$A/4$, with eigenvalues $1,-2,-2$ and $g=3$. For an oriented
+cycle write $C_{i_1\ldots i_k}$ for the skew matrix with unit
+entries along its arrows, including the closing arrow. All feasible
+transfers on the square are multiples of $C_{1234}$, whose kernel
+consists of vectors $(a,b,a,b)\T$. On $T$ this leaves precisely
+$\R u$, and $J u=u$ at every gain.
+
+Add edge $13$ and choose $B=8C_{123}$. The tangent characteristic
+polynomial is
+\[
+ \lambda^3+3\lambda^2+12\lambda+8.
+\]
+Indeed the skew term $2C_{123}$ on $T$ has squared rotation frequency
+$12$ and unit axis $w=(1,1,1,-3)\T/\sqrt{12}$.
+In a frame ending in $w$, expansion adds
+$12(\lambda-w\T S w)$ to $(\lambda-1)(\lambda+2)^2$, and
+$w\T S w=-1$. The cubic is Hurwitz by $3\cdot12>8$ and positivity
+of all coefficients. The same transfer works on the complete graph.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[scale=.87,vertex/.style={circle,draw=ink,fill=white,inner sep=3pt}]
+\foreach \k/\txt in {0/{Path},4/{Four-cycle},8/{With chord}}{
+ \node[ink] at (\k+1,-.65) {\small\bfseries \txt};}
+\draw[ink,thick] (0,0)--(1,1.7)--(2,0);
+\draw[sea,dashed,thick] (0,0)--(2,0);
+\foreach \x in {4,8}{\draw[ink,thick] (\x,0) rectangle +(2,1.7);}
+\draw[sea,very thick] (8,0)--(10,1.7)--(8,1.7)--cycle;
+\foreach \x/\y/\i in {0/0/1,1/1.7/2,2/0/3,4/0/1,4/1.7/2,6/1.7/3,6/0/4,8/0/1,8/1.7/2,10/1.7/3,10/0/4}
+ \node[vertex] at (\x,\y) {\small $\i$};
+\end{tikzpicture}
+
+\small The dashed edge closes the path. The solid teal triangle supports
+the stabilizing transfer on the augmented square.
+\end{center}
+
+\section{Scope and limitations}
+Balance here applies to constant matrices acting linearly on frequencies.
+A nonlinear transfer field $b(x)$ satisfying $x\T b(x)=0$ may have
+a different derivative and divergence. Discrete updates can destabilize
+rapid rotations even for a Hurwitz generator. No gain budget, transient
+bound, stochastic extinction criterion or welfare maximization principle
+is implicit in the spectral optimum. For $n\ge4$ the argument gives
+local exponential stability under positive surplus. It leaves global
+stabilizability and the general nonlinear zero-trace case open beyond
+the volume obstruction. On sparse graphs feasibility and dimension
+do not classify the attainable spectra. The chord calculation concerns
+the displayed game only.
+
+\subsection*{Reproducibility}
+The standard-library program \emph{verify\_primary.py} evaluates
+230 exact checks, 24 adverse controls and 12 numerical diagnostics.
+For $n=2,3,4,5$ it constructs rational frames by reflection, checks
+the lifted payoffs, and records every leading principal minor of
+$P$ and $-(PN+N\T P)$ for gains $\pm1000$. It also tests the rate
+margin $1/2$ on these examples with $\mu=-1$. In the planar tests,
+$q=(2,3,6)\T/7$ gives a rational oriented frame with a nonzero
+initial skew term after placement. This detects a reversal of the
+gain sign that the uniform symmetric example would miss.
+
+For the path game with its closing edge, classical fourth-order
+Runge--Kutta integration uses steps of $0.005$ through time $40$,
+renormalizing after each step. The two initial conditions are
+$(0.85,0.10,0.05)$ and $(0.03,0.45,0.52)$, each at gains
+$-24,9,24$. Six further integrations augment the pure cyclic field
+with the nine centered products and the quadratic drift integrand.
+A descending crossing of $x_2=p_2$ with $x_1>p_1$ locates the return
+by bisection within a step of size $0.01$. The covariance multiplier
+is fitted from the first variance and tested against the entire matrix.
+These finite checks supplement the proofs and provide no independent
+proof of the limiting assertions.
+
+\begin{thebibliography}{99}\small
+\bibitem{ms} J. Maynard Smith and G. R. Price (1973).
+The logic of animal conflict. \emph{Nature} 246, 15--18.
+\bibitem{tj} P. D. Taylor and L. B. Jonker (1978).
+Evolutionarily stable strategies and game dynamics.
+\emph{Math. Biosci.} 40, 145--156.
+\bibitem{sha} S. Shahshahani (1979).
+A new mathematical framework for the study of linkage and selection.
+\emph{Mem. Amer. Math. Soc.} 17, no. 211.
+\bibitem{akin} E. Akin (1979). \emph{The Geometry of Population Genetics}.
+Lecture Notes in Biomathematics 31, Springer.
+\bibitem{akin80} E. Akin (1980). Domination or equilibrium.
+\emph{Math. Biosci.} 50, 239--250.
+\bibitem{al} E. Akin and V. Losert (1984). Evolutionary dynamics of
+zero-sum games. \emph{J. Math. Biol.} 20, 231--258.
+\bibitem{sand} W. H. Sandholm (2010).
+\emph{Population Games and Evolutionary Dynamics}. MIT Press.
+\bibitem{cand} O. Candogan, I. Menache, A. Ozdaglar and P. A. Parrilo
+(2011). Flows and decompositions of games. Harmonic and potential games.
+\emph{Math. Oper. Res.} 36, 474--503.
+\bibitem{zee} E. C. Zeeman (1980). Population dynamics from game theory.
+In \emph{Global Theory of Dynamical Systems}, Lecture Notes in Mathematics
+819, Springer, 471--497.
+\bibitem{hof} J. Hofbauer (1981). On the occurrence of limit cycles in
+the Volterra--Lotka equation. \emph{Nonlinear Anal.} 5, 1003--1007.
+\bibitem{bom} I. M. Bomze (1983). Lotka--Volterra equation and replicator
+dynamics. A two-dimensional classification. \emph{Biol. Cybern.} 48, 201--211.
+\bibitem{bom95} I. M. Bomze (1995). Lotka--Volterra equation and replicator
+dynamics. New issues in classification. \emph{Biol. Cybern.} 72, 447--453.
+\bibitem{hs} J. Hofbauer and K. Sigmund (1998).
+\emph{Evolutionary Games and Population Dynamics}. Cambridge University Press.
+\bibitem{avg} J. Hofbauer, S. Sorin and Y. Viossat (2009).
+Time average replicator and best-reply dynamics.
+\emph{Math. Oper. Res.} 34, 263--269.
+\bibitem{sch} I. Schur (1923). \"Uber eine Klasse von Mittelbildungen
+mit Anwendungen auf die Determinantentheorie.
+\emph{Sitzungsber. Berliner Math. Ges.} 22, 9--20.
+\bibitem{horn} A. Horn (1954). Doubly stochastic matrices and the diagonal
+of a rotation matrix. \emph{Amer. J. Math.} 76, 620--630.
+\bibitem{rot} H. Crauel, T. Damm and A. Ilchmann (2007).
+Stabilization of linear systems by rotation.
+\emph{J. Differential Equations} 234, 412--438.
+\bibitem{lnp} T. Leli\`evre, F. Nier and G. A. Pavliotis (2013).
+Optimal non-reversible linear drift for the convergence to equilibrium
+of a diffusion. \emph{J. Stat. Phys.} 152, 237--274.
+\bibitem{hao} Z. Hao (2026). A two-trace criterion for gyroscopic
+stabilization. Orthogonal compression and uniform decay margins.
+Preprint, arXiv:2612.08600.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,13 @@
+{
+  "metadata": {
+    "title": "Mixing Surplus and Gyroscopic Stabilization: Exact Thresholds for Budget-Balanced Evolutionary Control",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "description": "<p>For continuous-time replicator dynamics, a linear transfer that preserves mean payoff at every state can exponentially stabilize a prescribed interior target exactly when its mixing surplus is positive. We give a finite spectral optimizer, global interior certificates and a critical-boundary classification for three strategies, a covariance identity for cyclic orbits, and graph-constrained counterexamples.</p><p>The manuscript is licensed under CC BY 4.0. Verification code and data are licensed under MIT.</p>",
+    "creators": [{"name": "Patel, Ronak", "affiliation": "Avon Labs"}],
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "keywords": ["evolutionary game theory", "replicator dynamics", "budget balance", "gyroscopic stabilization", "cycle space"],
+    "language": "eng"
+  }
+}

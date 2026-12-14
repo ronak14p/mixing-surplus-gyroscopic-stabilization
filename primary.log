@@ -1,0 +1,45 @@
+PASS n 2 gain -1000 Sylvester P / decay 1 2
+PASS n 2 gain 1000 Sylvester P / decay 1 2
+PASS n 3 gain -1000 Sylvester P / decay 251/250,62499/62500 251/125,62499/15625
+PASS n 3 gain 1000 Sylvester P / decay 249/250,62499/62500 249/125,62499/15625
+PASS n 4 gain -1000 Sylvester P / decay 251/250,62499/62500,62483761/62500000 236/125,996743/250000,62236603/7812500
+PASS n 4 gain 1000 Sylvester P / decay 249/250,62499/62500,62483739/62500000 264/125,996743/250000,15558818/1953125
+PASS n 5 gain -1000 Sylvester P / decay 251/250,62499/62500,564641389/562500000,5060713604473/5062500000000 263/125,62327/15625,509075713/70312500,5000229362521/316406250000
+PASS n 5 gain 1000 Sylvester P / decay 249/250,62499/62500,186714037/187500000,5060713604473/5062500000000 237/125,62327/15625,68034643/7812500,5000229362521/316406250000
+PASS adverse reciprocal time multiplier
+PASS adverse one cycle does not suffice on the square
+PASS adverse path has unique unstable placement
+PASS adverse isolated type violates component balance
+PASS adverse non-skew diagonal leaks welfare
+PASS adverse pure states alone miss leakage
+PASS adverse target-only balance fails elsewhere
+PASS adverse skew transfer can move a rest point
+PASS adverse negative surplus expansion
+PASS adverse zero surplus permits centers
+PASS adverse positive determinant allows a zero row
+PASS adverse critical saddle
+PASS adverse nonzero row factors can have zero reciprocal mean
+PASS adverse subthreshold saddle
+PASS adverse threshold equality is singular
+PASS adverse intermediate gain admits boundary equilibrium
+PASS adverse global certificate allows negative surplus elsewhere
+PASS adverse interior stabilization need not imply ESS
+PASS adverse two-type non-ESS expands
+PASS adverse Hurwitz gain can miss optimal rate
+PASS adverse resonant frequencies
+PASS adverse nonzero block traces
+PASS adverse Euler step can expand a stable focus
+PASS adverse vertices prevent closed-simplex attraction
+PASS numerical gain 24 seed [0.85, 0.1, 0.05] error 2.10e-12
+PASS numerical gain 24 seed [0.03, 0.45, 0.52] error 2.43e-12
+PASS numerical gain -24 seed [0.85, 0.1, 0.05] error 1.78e-12
+PASS numerical gain -24 seed [0.03, 0.45, 0.52] error 1.39e-12
+PASS numerical gain 9 seed [0.85, 0.1, 0.05] error 5.10e-12
+PASS numerical gain 9 seed [0.03, 0.45, 0.52] error 1.55e-11
+PASS numerical orbit [0.3333333333333333, 0.3333333333333333, 0.3333333333333333] h=0.00483 period=32.75371 max error=1.55e-15
+PASS numerical orbit [0.3333333333333333, 0.3333333333333333, 0.3333333333333333] h=0.04627 period=33.66310 max error=1.78e-15
+PASS numerical orbit [0.5, 0.3, 0.2] h=0.00615 period=36.44966 max error=1.33e-15
+PASS numerical orbit [0.5, 0.3, 0.2] h=0.07570 period=38.44231 max error=7.36e-16
+PASS numerical orbit [0.17, 0.22, 0.61] h=0.00545 period=41.80796 max error=1.44e-15
+PASS numerical orbit [0.17, 0.22, 0.61] h=0.04283 period=43.25760 max error=2.05e-15
+PASS {'exact': 230, 'adverse': 24, 'numerical': 12} total 266
